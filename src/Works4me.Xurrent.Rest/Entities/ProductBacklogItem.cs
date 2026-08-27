@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using Works4me.Xurrent.Rest.Attributes;
 
 namespace Works4me.Xurrent.Rest
@@ -6,7 +7,8 @@ namespace Works4me.Xurrent.Rest
     /// <summary>
     /// Represents a Xurrent product backlog item object.
     /// </summary>
-    public sealed class ProductBacklogItem : ObservableItem
+    [DebuggerDisplay("{Id}")]
+    public sealed class ProductBacklogItem : RecordItem
     {
         /// <summary>
         /// Represents the queryable fields of a <see cref="ProductBacklogItem"/> object.
@@ -24,6 +26,18 @@ namespace Works4me.Xurrent.Rest
             /// </summary>
             [XurrentEnum("estimate", IgnoreInFieldSelection = true)]
             Estimate,
+
+            /// <summary>
+            /// The identifier field.
+            /// </summary>
+            [XurrentEnum("id")]
+            Id,
+
+            /// <summary>
+            /// The node identifier field.
+            /// </summary>
+            [XurrentEnum("nodeID", IgnoreInFieldSelection = true)]
+            NodeId,
 
             /// <summary>
             /// The position field.
@@ -151,6 +165,22 @@ namespace Works4me.Xurrent.Rest
         {
             get => _updatedAt;
             internal set => _updatedAt = value;
+        }
+
+        /// <summary>
+        /// Creates a new product backlog item instance.
+        /// </summary>
+        public ProductBacklogItem()
+        {
+        }
+
+        /// <summary>
+        /// Creates a new product backlog item instance.
+        /// </summary>
+        /// <param name="id">The unique identifier of the product backlog item.</param>
+        public ProductBacklogItem(long id)
+        {
+            Id = id;
         }
     }
 }

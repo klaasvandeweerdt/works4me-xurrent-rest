@@ -1,6 +1,8 @@
-﻿using System;
+using System;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Works4me.Xurrent.Rest;
+using Works4me.Xurrent.Rest.Attributes;
 using Works4me.Xurrent.Rest.Serialization;
 using Xunit;
 
@@ -60,6 +62,35 @@ namespace Works4me.Xurrent.GraphQL.Tests.Unit.Serialization
                 new XurrentObjectConverter<MockInvalidEntity>());
 
             Assert.Contains("[XurrentField]", ex.Message);
+        }
+
+        [Fact]
+        public void Read_UsesInheritedPrivateSetter_BetweenDeserializationCallbacks()
+        {
+            JsonSerializerOptions options = new();
+            options.Converters.Add(new XurrentObjectConverter<CallbackEntity>());
+
+            CallbackEntity result = JsonSerializer.Deserialize<CallbackEntity>("{\"count\":42}", options)!;
+
+            Assert.Equal(0, result.CountBeforeDeserialization);
+            Assert.Equal(42, result.CountAfterDeserialization);
+            Assert.Equal("{\"count\":42}", JsonSerializer.Serialize(result, options));
+        }
+
+        private class BaseEntity
+        {
+            [XurrentField("count")]
+            public int Count { get; private set; }
+        }
+
+        private sealed class CallbackEntity : BaseEntity, IJsonOnDeserializing, IJsonOnDeserialized
+        {
+            public int CountBeforeDeserialization { get; private set; } = -1;
+            public int CountAfterDeserialization { get; private set; } = -1;
+
+            public void OnDeserializing() => CountBeforeDeserialization = Count;
+
+            public void OnDeserialized() => CountAfterDeserialization = Count;
         }
 
         private class MockInvalidEntity

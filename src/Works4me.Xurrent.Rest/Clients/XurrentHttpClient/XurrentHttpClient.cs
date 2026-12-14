@@ -29,7 +29,7 @@ namespace Works4me.Xurrent.Rest
         private readonly IXurrentClientContext _context;
 
         private readonly HttpClient _httpClient;
-        private readonly JsonSerializerOptions _jsonOptions;
+        private static readonly JsonSerializerOptions _jsonOptions = SerializationConfiguration.XurrentJsonOptions;
         private readonly AuthenticationTokenCollection _authenticationTokens;
         private readonly RateLimiter _rateLimiter;
         private readonly SemaphoreSlim _oauthRefreshLock;
@@ -94,7 +94,6 @@ namespace Works4me.Xurrent.Rest
             _context = context ?? throw new ArgumentNullException(nameof(context));
 
             _httpClient = context.HttpClient ?? throw new ArgumentException($"{nameof(context.HttpClient)} must not be null.", nameof(context));
-            _jsonOptions = SerializationConfiguration.CreateJsonOptions();
             _rateLimiter = RateLimiter.Instance;
 
             _endPointUrl = endpointUrl ?? throw new ArgumentNullException(nameof(endpointUrl));

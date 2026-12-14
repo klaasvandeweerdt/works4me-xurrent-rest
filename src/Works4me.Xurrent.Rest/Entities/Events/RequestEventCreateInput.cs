@@ -540,7 +540,7 @@ namespace Works4me.Xurrent.Rest
 
         public string GetHttpRequestBody()
         {
-            return JsonSerializer.Serialize(eventRequestProperties, SerializationConfiguration.CreateJsonOptions());
+            return JsonSerializer.Serialize(eventRequestProperties, SerializationConfiguration.XurrentJsonOptions);
         }
 
         /// <summary>

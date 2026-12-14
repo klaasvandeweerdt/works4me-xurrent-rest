@@ -73,7 +73,10 @@ namespace Works4me.Xurrent.Rest.Serialization
                 if (_propertyMapping.TryGetValue(propName, out PropertyInfo? propInfo))
                 {
                     if (string.Equals(propName, "generic", StringComparison.Ordinal) && reader.TokenType != JsonTokenType.String)
+                    {
+                        reader.Skip();
                         continue;
+                    }
 
                     object? value = JsonSerializer.Deserialize(ref reader, propInfo.PropertyType, options);
                     propInfo.SetValue(retval, value);

@@ -10,13 +10,16 @@ namespace Works4me.Xurrent.Rest.Tests.Unit.Serialization
 
         public AutomationRuleConverterTests()
         {
-            _options = SerializationConfiguration.CreateJsonOptions();
+            _options = SerializationConfiguration.XurrentJsonOptions;
         }
 
-        [Fact]
-        public void Read_MapsKnownFields_SkipsUnknownFields_AndSkipsGenericWhenNotString()
+        [Theory]
+        [InlineData("123")]
+        [InlineData("{\"name\":\"Nested rule\"}")]
+        [InlineData("[{\"name\":\"Nested rule\"}]")]
+        public void Read_MapsKnownFields_SkipsUnknownFields_AndSkipsGenericWhenNotString(string generic)
         {
-            string json = "{\"name\":\"Rule A\", \"disabled\": true, \"generic\": 123, \"unknown_field\": \"ignored\" }";
+            string json = "{\"name\":\"Rule A\", \"generic\":" + generic + ", \"disabled\": true, \"unknown_field\": \"ignored\" }";
 
             AutomationRule result = JsonSerializer.Deserialize<AutomationRule>(json, _options)!;
 

@@ -94,7 +94,7 @@ namespace Works4me.Xurrent.Rest.Serialization
 
                 if (!string.IsNullOrWhiteSpace(audited) && string.Equals(propName, audited, StringComparison.Ordinal))
                 {
-                    JsonElement element = JsonSerializer.Deserialize<JsonElement>(ref reader, options).Clone();
+                    JsonElement element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
                     data = element;
                     continue;
                 }
@@ -108,7 +108,7 @@ namespace Works4me.Xurrent.Rest.Serialization
 
                 if (!data.HasValue)
                 {
-                    JsonElement unknown = JsonSerializer.Deserialize<JsonElement>(ref reader, options).Clone();
+                    JsonElement unknown = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
 
                     if (pending == null)
                         pending = new Dictionary<string, JsonElement>(StringComparer.Ordinal);

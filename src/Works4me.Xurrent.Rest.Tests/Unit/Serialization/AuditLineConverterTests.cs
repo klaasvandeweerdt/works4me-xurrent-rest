@@ -15,10 +15,11 @@ namespace Works4me.Xurrent.Rest.Tests.Unit.Serialization
             _options.Converters.Add(new AuditLineConverter());
         }
 
-        [Fact]
-        public void Read_ShouldMapAuditedPayloadToData_WhenPayloadAppearsBeforeAuditedProperty()
+        [Theory]
+        [InlineData("{\"action\":\"update\",\"request\":{\"id\":123,\"subject\":\"Test\"},\"audited\":\"request\"}")]
+        [InlineData("{\"action\":\"update\",\"audited\":\"request\",\"request\":{\"id\":123,\"subject\":\"Test\"}}")]
+        public void Read_ShouldMapAuditedPayloadToData_InEitherPropertyOrder(string json)
         {
-            string json = "{\"action\":\"update\",\"request\":{\"id\":123,\"subject\":\"Test\"},\"audited\":\"request\"}";
 
             AuditLine? result = JsonSerializer.Deserialize<AuditLine>(json, _options);
 
